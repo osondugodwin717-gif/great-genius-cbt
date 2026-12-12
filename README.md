@@ -96,13 +96,7 @@ saving, server-side marking (a perfect run scores exactly **400/400**), double-s
 blocking, admin authentication and exports, and hard-kill restart persistence for
 in-progress sessions, saved answers and published results.
 
-## 8. Live deployment
-
-This portal is deployed and live at:
-
-**https://great-genius-cbt-jgte.zai-ai.site**
-
-## 9. Push this repository to your GitHub
+## 8. Push this repository to your GitHub
 
 ```bash
 cd great-genius-cbt-repo
@@ -114,3 +108,6 @@ git commit -m "GREAT GENIUS GROUP CBT Examination Portal v1.0"
 git remote add origin https://github.com/<your-username>/great-genius-cbt.git
 git push -u origin main
 ```
+
+(Already committed here — `git init`/`git add`/`git commit` can be skipped; just add the
+remote and push.)

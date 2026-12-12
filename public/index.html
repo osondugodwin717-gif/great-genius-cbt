@@ -1,0 +1,1455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GREAT GENIUS GROUP CBT EXAMINATION PORTAL</title>
+<meta name="description" content="GREAT GENIUS GROUP Online Computer-Based Test (CBT) Examination Portal - Excellence Through Knowledge">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B2447'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' font-weight='bold' fill='%23C9A227' text-anchor='middle'%3EGG%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#0B2447; --navy2:#123566; --navy3:#0A1E3C;
+  --gold:#C9A227; --gold2:#E7C35A; --gold-bg:#FDF6DF;
+  --bg:#F2F5FA; --ink:#182433; --muted:#5B6B80; --line:#DCE3EE;
+  --white:#FFFFFF; --green:#1B7F4D; --red:#B3372F; --radius:12px;
+  --shadow:0 2px 10px rgba(11,36,71,.10);
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; min-height:100vh; display:flex; flex-direction:column}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif; color:var(--navy); line-height:1.25}
+img,svg{max-width:100%; height:auto}
+a{color:var(--navy2)}
+/* ---------- header ---------- */
+header.top{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%); color:#fff; padding:14px 18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; border-bottom:3px solid var(--gold)}
+.logo-badge{width:52px; height:52px; border-radius:12px; background:var(--gold); color:var(--navy); display:flex; align-items:center; justify-content:center; font-family:Georgia,serif; font-weight:bold; font-size:1.35rem; flex:0 0 auto; letter-spacing:1px}
+.brand h1{color:#fff; font-size:clamp(1.05rem,3.2vw,1.5rem); letter-spacing:.5px}
+.brand p{color:var(--gold2); font-size:.8rem; letter-spacing:2.5px; text-transform:uppercase}
+header .spacer{flex:1}
+header .admin-link{color:#cfd9ea; font-size:.8rem; text-decoration:none; border:1px solid rgba(255,255,255,.25); padding:6px 12px; border-radius:999px}
+header .admin-link:hover{color:#fff; border-color:var(--gold)}
+/* ---------- layout ---------- */
+main{flex:1; width:100%; max-width:1100px; margin:0 auto; padding:22px 16px 40px}
+.page{display:none}
+.page.active{display:block; animation:fade .25s ease}
+@keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+.card{background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px; margin-bottom:18px}
+.card h2{margin-bottom:12px; font-size:1.3rem}
+.sub{color:var(--muted); font-size:.92rem}
+.center{text-align:center}
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(140deg,var(--navy3) 0%,var(--navy) 55%,var(--navy2) 100%); color:#fff; border-radius:16px; padding:clamp(26px,5vw,54px) clamp(18px,4vw,44px); text-align:center; position:relative; overflow:hidden; margin-bottom:20px; border:1px solid #1C3A6B}
+.hero::after{content:""; position:absolute; inset:auto -60px -80px auto; width:260px; height:260px; background:radial-gradient(circle,rgba(201,162,39,.28),transparent 65%); border-radius:50%}
+.hero .kicker{color:var(--gold2); text-transform:uppercase; letter-spacing:3px; font-size:.78rem; margin-bottom:10px}
+.hero h2{color:#fff; font-size:clamp(1.55rem,5.5vw,2.6rem); margin-bottom:10px}
+.hero p.lead{color:#D7E0EF; max-width:640px; margin:0 auto 22px; font-size:clamp(.95rem,2.5vw,1.08rem)}
+.hero .cta{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+.stat-chips{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:22px}
+.chip{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:#EAF0F9; border-radius:999px; padding:7px 16px; font-size:.85rem}
+.chip b{color:var(--gold2)}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; cursor:pointer; border-radius:10px; padding:12px 22px; font-size:.98rem; font-weight:600; transition:transform .06s ease, box-shadow .15s ease, background .15s; text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:var(--navy3); box-shadow:0 3px 10px rgba(201,162,39,.35)}
+.btn-gold:hover{filter:brightness(1.05)}
+.btn-navy{background:var(--navy); color:#fff}
+.btn-navy:hover{background:var(--navy2)}
+.btn-outline{background:transparent; color:var(--navy); border:1.5px solid var(--navy)}
+.btn-outline:hover{background:var(--navy); color:#fff}
+.btn-danger{background:var(--red); color:#fff}
+.btn-ghost{background:transparent; color:var(--muted); border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--muted)}
+.btn:disabled{opacity:.55; cursor:not-allowed}
+.btn-sm{padding:7px 12px; font-size:.82rem; border-radius:8px}
+.btn-block{width:100%}
+/* ---------- forms ---------- */
+.field{margin-bottom:16px}
+.field label{display:block; font-weight:600; font-size:.88rem; margin-bottom:6px; color:var(--navy)}
+.field input,.field select,.field textarea{width:100%; padding:12px 14px; border:1.5px solid var(--line); border-radius:10px; font-size:1rem; font-family:inherit; background:#fff; color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--gold); border-color:var(--gold)}
+.field textarea{min-height:110px; resize:vertical}
+.field .hint{font-size:.78rem; color:var(--muted); margin-top:4px}
+.error-box{background:#FBECEA; border:1px solid #E7B9B4; color:var(--red); border-radius:10px; padding:12px 14px; font-size:.9rem; margin-bottom:14px; display:none}
+.error-box.show{display:block}
+.ok-box{background:#E9F6EF; border:1px solid #B5DFC6; color:var(--green); border-radius:10px; padding:12px 14px; font-size:.9rem; margin-bottom:14px}
+.checkbox-row{display:flex; align-items:flex-start; gap:10px; margin-bottom:12px; font-size:.94rem}
+.checkbox-row input{width:20px; height:20px; margin-top:2px; accent-color:var(--gold)}
+/* ---------- tables ---------- */
+.table-wrap{overflow-x:auto; border-radius:10px; border:1px solid var(--line); background:#fff}
+table{width:100%; border-collapse:collapse; font-size:.9rem; min-width:520px}
+th{background:var(--navy); color:#fff; text-align:left; padding:10px 12px; font-weight:600; white-space:nowrap}
+td{padding:10px 12px; border-top:1px solid var(--line); vertical-align:middle}
+tbody tr:hover{background:#F6F8FC}
+td.num,th.num{text-align:right}
+.total-row{background:var(--gold-bg); font-weight:700}
+/* ---------- badges ---------- */
+.badge{display:inline-block; border-radius:999px; padding:3px 11px; font-size:.75rem; font-weight:600}
+.badge.green{background:#E9F6EF; color:var(--green)}
+.badge.red{background:#FBECEA; color:var(--red)}
+.badge.amber{background:var(--gold-bg); color:#8A6D0B}
+.badge.navy{background:#E8EEF7; color:var(--navy)}
+.badge.gray{background:#EEF1F6; color:var(--muted)}
+/* ---------- instructions ---------- */
+.inst-list{counter-reset:inst; margin:6px 0 4px}
+.inst-list li{list-style:none; position:relative; padding:10px 0 10px 44px; border-bottom:1px dashed var(--line); counter-increment:inst}
+.inst-list li:last-child{border-bottom:none}
+.inst-list li::before{content:counter(inst); position:absolute; left:0; top:9px; width:30px; height:30px; border-radius:50%; background:var(--navy); color:var(--gold2); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem}
+.candidate-banner{display:flex; gap:14px; flex-wrap:wrap; align-items:center; background:var(--gold-bg); border:1px solid #EAD9A0; padding:14px 16px; border-radius:12px; margin-bottom:16px}
+.candidate-banner .who{font-size:1.02rem}
+.candidate-banner .who b{color:var(--navy)}
+/* ---------- exam ---------- */
+.exam-topbar{position:sticky; top:0; z-index:40; background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff; border-bottom:3px solid var(--gold); padding:10px 14px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; border-radius:0 0 12px 12px; margin:-22px -16px 16px}
+.exam-topbar .subj-chip{background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); padding:6px 14px; border-radius:999px; font-size:.85rem; font-weight:600; white-space:nowrap}
+.exam-topbar .subj-chip b{color:var(--gold2)}
+.timer{font-variant-numeric:tabular-nums; font-family:'Consolas','Menlo',monospace; font-size:clamp(1.25rem,4.5vw,1.9rem); font-weight:700; letter-spacing:2px; color:var(--gold2); margin-left:auto}
+.timer.warn{color:#F0A24B}
+.timer.crit{color:#FF6B5E; animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.progress-wrap{flex-basis:100%; display:flex; align-items:center; gap:10px; font-size:.78rem; color:#C7D3E6}
+.progress{flex:1; height:8px; background:rgba(255,255,255,.15); border-radius:999px; overflow:hidden}
+.progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold),var(--gold2)); transition:width .25s}
+.exam-layout{display:grid; grid-template-columns:1fr 300px; gap:18px; align-items:start}
+.q-card{background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:22px}
+.passage{background:var(--gold-bg); border:1px solid #EAD9A0; border-left:4px solid var(--gold); border-radius:10px; padding:14px 16px; max-height:240px; overflow:auto; font-size:.93rem; margin-bottom:16px}
+.passage h4{font-size:.75rem; text-transform:uppercase; letter-spacing:1.5px; color:#8A6D0B; margin-bottom:8px; font-family:inherit}
+.q-meta{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px; font-size:.8rem; color:var(--muted)}
+.q-num{background:var(--navy); color:var(--gold2); border-radius:8px; padding:4px 10px; font-weight:700; font-size:.85rem}
+.q-topic{background:#EEF1F6; border-radius:999px; padding:4px 11px}
+.q-text{font-size:1.08rem; margin-bottom:18px}
+.options{display:grid; gap:10px}
+.opt{display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; background:#fff; border:1.5px solid var(--line); border-radius:11px; padding:13px 15px; cursor:pointer; font-size:.98rem; font-family:inherit; color:var(--ink); transition:border-color .12s, background .12s}
+.opt:hover{border-color:var(--gold)}
+.opt .letter{flex:0 0 30px; width:30px; height:30px; border-radius:50%; background:#EEF1F6; color:var(--navy); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.9rem}
+.opt.selected{border-color:var(--gold); background:var(--gold-bg)}
+.opt.selected .letter{background:var(--gold); color:var(--navy3)}
+.q-actions{display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; align-items:center}
+.q-actions .grow{flex:1}
+.save-note{font-size:.76rem; color:var(--green); display:flex; align-items:center; gap:6px}
+/* nav panel */
+.nav-panel{background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; position:sticky; top:76px}
+.nav-panel h3{font-size:1rem; margin-bottom:10px}
+.legend{display:flex; flex-wrap:wrap; gap:8px 12px; font-size:.72rem; color:var(--muted); margin-bottom:12px}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend i{width:14px; height:14px; border-radius:4px; display:inline-block; border:1px solid var(--line)}
+.legend .l-ans{background:var(--green); border-color:var(--green)}
+.legend .l-cur{background:var(--navy); border-color:var(--navy)}
+.legend .l-un{background:#fff}
+.nav-subj{font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--navy); margin:10px 0 6px}
+.nav-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(36px,1fr)); gap:6px}
+.navbtn{border:1.5px solid var(--line); background:#fff; border-radius:8px; padding:7px 0; font-size:.78rem; font-weight:600; cursor:pointer; color:var(--navy); font-family:inherit}
+.navbtn.answered{background:var(--green); border-color:var(--green); color:#fff}
+.navbtn.current{background:var(--navy); border-color:var(--navy); color:var(--gold2); box-shadow:0 0 0 2px var(--gold)}
+/* ---------- result ---------- */
+.result-sheet{background:#fff; border:2px solid var(--navy); border-radius:14px; overflow:hidden}
+.rs-head{background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff; text-align:center; padding:22px 16px; border-bottom:4px solid var(--gold)}
+.rs-head h2{color:#fff; font-size:clamp(1.1rem,3.5vw,1.5rem); letter-spacing:1px}
+.rs-head p{color:var(--gold2); font-size:.78rem; letter-spacing:2.5px; text-transform:uppercase; margin-top:4px}
+.rs-body{padding:20px clamp(14px,3vw,28px)}
+.rs-info{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px 22px; margin-bottom:18px; font-size:.92rem}
+.rs-info div b{color:var(--navy)}
+.rs-info .lbl{color:var(--muted); font-size:.75rem; text-transform:uppercase; letter-spacing:1px}
+.total-banner{display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:var(--navy); color:#fff; border-radius:12px; padding:16px 20px; margin:16px 0}
+.total-banner .big{font-size:clamp(1.6rem,5vw,2.3rem); font-weight:800; color:var(--gold2); font-family:Georgia,serif}
+.total-banner .pct{font-size:1rem; color:#D7E0EF}
+.rs-actions{display:flex; gap:10px; flex-wrap:wrap; margin:18px 0}
+.result-actions-note{font-size:.8rem; color:var(--muted)}
+/* review */
+.rev-item{border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:14px; background:#fff}
+.rev-item .rv-meta{font-size:.75rem; color:var(--muted); margin-bottom:8px; display:flex; gap:8px; flex-wrap:wrap}
+.rev-item .rv-q{margin-bottom:10px}
+.rev-item .rv-expl{background:#EEF6F0; border-left:3px solid var(--green); padding:10px 12px; border-radius:8px; font-size:.88rem; margin-top:10px}
+.opt-line{display:flex; gap:10px; padding:8px 12px; border:1px solid var(--line); border-radius:9px; margin-bottom:6px; font-size:.92rem; align-items:flex-start}
+.opt-line .letter{flex:0 0 26px; width:26px; height:26px; border-radius:50%; background:#EEF1F6; display:flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:700}
+.opt-line.correct{border-color:var(--green); background:#E9F6EF}
+.opt-line.correct .letter{background:var(--green); color:#fff}
+.opt-line.wrong{border-color:var(--red); background:#FBECEA}
+.opt-line.wrong .letter{background:var(--red); color:#fff}
+.tag{font-size:.72rem; font-weight:700; border-radius:999px; padding:2px 10px}
+.tag.ok{background:var(--green); color:#fff}
+.tag.no{background:var(--red); color:#fff}
+.tag.skip{background:#EEF1F6; color:var(--muted)}
+/* ---------- admin ---------- */
+.admin-tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:18px; border-bottom:2px solid var(--line)}
+.tab-btn{border:none; background:transparent; padding:11px 18px; font-size:.92rem; font-weight:600; color:var(--muted); cursor:pointer; border-bottom:3px solid transparent; font-family:inherit}
+.tab-btn.active{color:var(--navy); border-bottom-color:var(--gold)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.stat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:18px}
+.stat{background:#fff; border-radius:12px; box-shadow:var(--shadow); padding:16px; border-top:3px solid var(--gold)}
+.stat .v{font-size:1.55rem; font-weight:800; color:var(--navy); font-family:Georgia,serif}
+.stat .l{font-size:.74rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-top:2px}
+.filters{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; align-items:flex-end}
+.filters .field{margin-bottom:0; flex:1 1 160px; min-width:150px}
+.actions-cell{display:flex; gap:6px; flex-wrap:wrap}
+.section-title{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px}
+.section-title h2{margin:0}
+.inline-note{font-size:.8rem; color:var(--muted)}
+/* ---------- modal & toast ---------- */
+.modal{position:fixed; inset:0; background:rgba(10,20,40,.55); display:none; align-items:center; justify-content:center; z-index:100; padding:16px}
+.modal.show{display:flex}
+.modal-box{background:#fff; border-radius:14px; max-width:560px; width:100%; max-height:90vh; overflow:auto; padding:22px; box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.modal-box.wide{max-width:760px}
+.modal-box h3{margin-bottom:10px}
+.modal-actions{display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:18px}
+.toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); background:var(--navy); color:#fff; padding:12px 20px; border-radius:10px; font-size:.9rem; opacity:0; pointer-events:none; transition:all .25s; z-index:120; max-width:92vw; box-shadow:0 6px 20px rgba(0,0,0,.3); border-left:4px solid var(--gold)}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+.toast.error{border-left-color:var(--red); background:#5A1F1B}
+/* ---------- footer ---------- */
+footer{background:var(--navy); color:#B9C6DC; text-align:center; padding:18px 16px; font-size:.82rem; border-top:3px solid var(--gold)}
+footer b{color:var(--gold2)}
+/* ---------- print ---------- */
+#print-root{display:none}
+@media print{
+  body.print-result > header.top, body.print-result > main, body.print-result > footer, body.print-result > .toast, body.print-result > .modal{display:none !important}
+  body.print-result #print-root{display:block}
+  body{background:#fff}
+  .rs-actions,.no-print{display:none !important}
+  .result-sheet{border-color:#333; box-shadow:none}
+  .rs-head{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+/* ---------- responsive ---------- */
+@media (max-width:920px){
+  .exam-layout{grid-template-columns:1fr}
+  .nav-panel{position:static}
+}
+@media (max-width:640px){
+  main{padding:16px 12px 32px}
+  .card{padding:16px}
+  .exam-topbar{margin:-16px -12px 14px}
+  header.top{padding:12px}
+  .logo-badge{width:44px; height:44px; font-size:1.1rem}
+  table{min-width:460px}
+}
+</style>
+</head>
+<body>
+<header class="top no-print">
+  <div class="logo-badge" aria-hidden="true">GG</div>
+  <div class="brand">
+    <h1>GREAT GENIUS GROUP</h1>
+    <p>Excellence Through Knowledge</p>
+  </div>
+  <div class="spacer"></div>
+  <a href="#" class="admin-link no-print" id="hdr-admin-link">Administrator</a>
+</header>
+
+<main>
+  <!-- ============ HOME ============ -->
+  <section id="page-home" class="page">
+    <div class="hero">
+      <div class="kicker">Welcome to the</div>
+      <h2 id="home-title">GREAT GENIUS GROUP CBT EXAMINATION PORTAL</h2>
+      <p class="lead">A professional online Computer-Based Testing platform. Register with your full name and Gmail address, take the examination under a secure server-controlled timer, and get your result instantly.</p>
+      <div class="cta">
+        <button class="btn btn-gold" id="btn-go-register">Register for Examination</button>
+        <button class="btn btn-outline" id="btn-view-result" style="border-color:var(--gold2); color:var(--gold2)">View My Result</button>
+      </div>
+      <div class="stat-chips">
+        <span class="chip"><b>180</b> Questions</span>
+        <span class="chip"><b>4</b> Subjects</span>
+        <span class="chip"><b>400</b> Total Marks</span>
+        <span class="chip"><b>2h 30m</b> Duration</span>
+        <span class="chip" id="chip-exam-status"><b>&#9679;</b> Examination Open</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Examination Structure</h2>
+      <p class="sub" style="margin-bottom:14px">The examination is based on the official JAMB UTME syllabus topics and objectives. Every question carries four options (A&ndash;D) with only one correct answer, and each subject is scored out of 100 marks.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Subject</th><th class="num">Questions</th><th class="num">Marks</th></tr></thead>
+          <tbody id="home-subjects"></tbody>
+          <tfoot><tr class="total-row"><td>TOTAL</td><td class="num">180</td><td class="num">400</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat"><div class="v">1</div><div class="l">Register with name &amp; Gmail</div></div>
+      <div class="stat"><div class="v">2</div><div class="l">Read the instructions &amp; start</div></div>
+      <div class="stat"><div class="v">3</div><div class="l">Answer 180 CBT questions</div></div>
+      <div class="stat"><div class="v">4</div><div class="l">Instant result out of 400</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Secure &amp; Fair Testing</h2>
+      <p class="sub" style="margin-bottom:0">Your examination is protected by server-side controls: the countdown timer runs on the server and cannot be restarted by refreshing the page; answers are saved automatically after every click; marking is performed on the server, so correct answers are never sent to your browser before you submit; and duplicate attempts with the same Gmail address are blocked. If your connection drops or you accidentally refresh, your progress and remaining time are preserved &mdash; just resume.</p>
+    </div>
+  </section>
+
+  <!-- ============ REGISTER ============ -->
+  <section id="page-register" class="page">
+    <div class="card" style="max-width:560px; margin:0 auto">
+      <h2>Candidate Registration</h2>
+      <p class="sub" style="margin-bottom:18px">Every candidate must register before entering the examination. Both fields are compulsory.</p>
+      <div class="error-box" id="reg-error"></div>
+      <form id="reg-form" autocomplete="off">
+        <div class="field">
+          <label for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" placeholder="e.g. Adaeze C. Okafor" maxlength="80" required>
+          <div class="hint">Enter your correct full name as it should appear on your result.</div>
+        </div>
+        <div class="field">
+          <label for="reg-gmail">Gmail Address</label>
+          <input type="email" id="reg-gmail" placeholder="yourname@gmail.com" maxlength="100" required>
+          <div class="hint">A valid Gmail address is required (must end with @gmail.com). One examination attempt per Gmail address.</div>
+        </div>
+        <button type="submit" class="btn btn-gold btn-block" id="btn-register">Proceed to Instructions</button>
+      </form>
+      <p style="margin-top:14px"><a href="#" id="reg-back">Back to home</a></p>
+    </div>
+  </section>
+
+  <!-- ============ INSTRUCTIONS ============ -->
+  <section id="page-instructions" class="page">
+    <div class="candidate-banner">
+      <div class="who">Candidate: <b id="inst-name"></b></div>
+      <div class="who">Examination ID: <b id="inst-examid"></b></div>
+      <div class="who">Duration: <b id="inst-duration"></b></div>
+    </div>
+    <div class="card">
+      <h2 id="inst-heading">GREAT GENIUS GROUP CBT EXAMINATION INSTRUCTIONS</h2>
+      <ol class="inst-list" id="inst-list"></ol>
+    </div>
+    <div class="card center">
+      <button class="btn btn-gold" id="btn-start-exam" style="font-size:1.1rem; padding:15px 34px">START EXAMINATION</button>
+      <p class="sub" style="margin-top:10px">The countdown timer starts the moment you click the button.</p>
+    </div>
+  </section>
+
+  <!-- ============ EXAM ============ -->
+  <section id="page-exam" class="page">
+    <div class="exam-topbar no-print">
+      <span class="subj-chip">Subject: <b id="ex-subject">English</b></span>
+      <div class="timer" id="ex-timer" aria-label="Countdown timer">--:--:--</div>
+      <div class="progress-wrap">
+        <div class="progress"><i id="ex-progressbar"></i></div>
+        <span id="ex-progress-label">0 / 180 answered</span>
+      </div>
+    </div>
+    <div class="exam-layout">
+      <div class="q-card">
+        <div class="passage" id="ex-passage" style="display:none"><h4>Reading Passage</h4><div id="ex-passage-text"></div></div>
+        <div class="q-meta">
+          <span class="q-num" id="ex-qnum">Q1</span>
+          <span id="ex-qtotal">Question 1 of 180</span>
+          <span class="q-topic" id="ex-topic"></span>
+        </div>
+        <div class="q-text" id="ex-qtext"></div>
+        <div class="options" id="ex-options"></div>
+        <div class="q-actions">
+          <button class="btn btn-ghost" id="btn-prev">&larr; Previous</button>
+          <button class="btn btn-navy" id="btn-next">Next &rarr;</button>
+          <span class="grow"></span>
+          <span class="save-note" id="ex-save-note">&#10003; Answers saved automatically</span>
+        </div>
+        <div class="q-actions">
+          <button class="btn btn-danger" id="btn-submit-exam">SUBMIT EXAMINATION</button>
+        </div>
+      </div>
+      <aside class="nav-panel">
+        <h3>Question Navigator</h3>
+        <div class="legend">
+          <span><i class="l-ans"></i> Answered</span>
+          <span><i class="l-cur"></i> Current</span>
+          <span><i class="l-un"></i> Unanswered</span>
+        </div>
+        <div id="ex-nav-groups"></div>
+        <button class="btn btn-danger btn-block no-print" id="btn-submit-exam-2" style="margin-top:14px">SUBMIT EXAMINATION</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="page-result" class="page">
+    <div id="result-container"></div>
+  </section>
+
+  <!-- ============ REVIEW ============ -->
+  <section id="page-review" class="page">
+    <div class="card no-print" style="display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap">
+      <h2 style="margin:0">Answer Review</h2>
+      <button class="btn btn-outline btn-sm" id="btn-back-result">&larr; Back to Result</button>
+    </div>
+    <div id="review-content"></div>
+  </section>
+
+  <!-- ============ ADMIN LOGIN ============ -->
+  <section id="page-admin-login" class="page">
+    <div class="card" style="max-width:440px; margin:40px auto">
+      <h2>Administrator Login</h2>
+      <p class="sub" style="margin-bottom:18px">Restricted area. Enter the administrator code to manage candidates, results, the question bank and examination settings.</p>
+      <div class="error-box" id="admin-login-error"></div>
+      <form id="admin-login-form" autocomplete="off">
+        <div class="field">
+          <label for="admin-code">Administrator Code</label>
+          <input type="password" id="admin-code" placeholder="Enter code" maxlength="60" required>
+        </div>
+        <button type="submit" class="btn btn-navy btn-block">Login to Dashboard</button>
+      </form>
+      <p style="margin-top:14px"><a href="#" id="admin-back">Back to home</a></p>
+    </div>
+  </section>
+
+  <!-- ============ ADMIN DASHBOARD ============ -->
+  <section id="page-admin" class="page">
+    <div class="card" style="display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap">
+      <div>
+        <h2 style="margin:0">Administrator Dashboard</h2>
+        <span class="sub" id="admin-status-line"></span>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btn-admin-logout">Logout</button>
+    </div>
+
+    <div class="admin-tabs no-print">
+      <button class="tab-btn active" data-tab="overview">Overview</button>
+      <button class="tab-btn" data-tab="candidates">Candidates</button>
+      <button class="tab-btn" data-tab="bank">Question Bank</button>
+      <button class="tab-btn" data-tab="settings">Settings</button>
+    </div>
+
+    <!-- overview -->
+    <div class="tab-panel active" id="tab-overview">
+      <div class="stat-grid" id="ov-cards"></div>
+      <div class="card">
+        <h2>Performance Statistics</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Subject</th><th class="num">Average Score (/100)</th></tr></thead>
+            <tbody id="ov-subjects"></tbody>
+            <tfoot><tr class="total-row"><td>AVERAGE TOTAL (/400)</td><td class="num" id="ov-avg-total">-</td></tr></tfoot>
+          </table>
+        </div>
+        <p class="sub" id="ov-highlow" style="margin-top:12px"></p>
+      </div>
+      <div class="card">
+        <h2>Question Bank Status</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Subject</th><th class="num">Active Questions</th><th class="num">Required</th><th>Status</th></tr></thead>
+            <tbody id="ov-bank"></tbody>
+          </table>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px" class="no-print">
+          <button class="btn btn-navy btn-sm" id="btn-export-csv">Export Results (CSV)</button>
+          <button class="btn btn-navy btn-sm" id="btn-export-xls">Export Results (Excel)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- candidates -->
+    <div class="tab-panel" id="tab-candidates">
+      <div class="card">
+        <div class="section-title">
+          <h2>Registered Candidates</h2>
+          <span class="badge navy" id="cand-count">0</span>
+        </div>
+        <div class="filters">
+          <div class="field"><label for="cand-search">Search (name / Gmail / exam ID)</label><input type="text" id="cand-search" placeholder="Search..."></div>
+          <div class="field"><label for="cand-status">Status</label>
+            <select id="cand-status">
+              <option value="all">All candidates</option>
+              <option value="completed">Completed</option>
+              <option value="in_progress">In progress</option>
+              <option value="incomplete">Did not complete</option>
+            </select>
+          </div>
+          <div class="field" style="max-width:130px"><label for="cand-min">Min total</label><input type="number" id="cand-min" placeholder="0"></div>
+          <div class="field" style="max-width:130px"><label for="cand-max">Max total</label><input type="number" id="cand-max" placeholder="400"></div>
+          <button class="btn btn-navy btn-sm" id="btn-apply-filter">Apply</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Exam ID</th><th>Name</th><th>Gmail</th><th>Status</th>
+              <th class="num">Eng</th><th class="num">Phy</th><th class="num">Bio</th><th class="num">Chem</th>
+              <th class="num">Total /400</th><th class="num">%</th><th>Submitted</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="cand-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- question bank -->
+    <div class="tab-panel" id="tab-bank">
+      <div class="card">
+        <div class="section-title">
+          <h2>Examination Question Bank</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap">
+            <button class="btn btn-gold btn-sm" id="btn-add-question">+ Add Question</button>
+            <button class="btn btn-ghost btn-sm" id="btn-reset-bank">Reset Bank to Original</button>
+          </div>
+        </div>
+        <div class="filters">
+          <div class="field"><label for="bank-subject">Subject</label>
+            <select id="bank-subject">
+              <option value="">All subjects</option>
+              <option value="english">Use of English</option>
+              <option value="physics">Physics</option>
+              <option value="biology">Biology</option>
+              <option value="chemistry">Chemistry</option>
+            </select>
+          </div>
+          <div class="field"><label for="bank-search">Search</label><input type="text" id="bank-search" placeholder="Search question text..."></div>
+          <button class="btn btn-navy btn-sm" id="btn-bank-apply">Apply</button>
+          <span class="inline-note" id="bank-counts"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Subject</th><th>Topic</th><th>Question</th><th>Answer</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="bank-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- settings -->
+    <div class="tab-panel" id="tab-settings">
+      <div class="card">
+        <h2>Examination Settings</h2>
+        <div class="field"><label for="set-title">Examination Title</label><input type="text" id="set-title" maxlength="120"></div>
+        <div class="field"><label for="set-date">Examination Date</label><input type="text" id="set-date" placeholder="e.g. Monday 15th June, 2026" maxlength="60"></div>
+        <div class="field"><label for="set-duration">Examination Duration (minutes)</label><input type="number" id="set-duration" min="10" max="300"><div class="hint">Default: 150 minutes (2 hours 30 minutes). Applies to newly started sessions.</div></div>
+        <div class="field"><label for="set-instructions">Candidate Instructions (one per line)</label><textarea id="set-instructions"></textarea></div>
+        <div class="checkbox-row"><input type="checkbox" id="set-open"><label for="set-open" style="margin:0; font-weight:600">Examination OPEN (publish) &mdash; uncheck to close registration and examination entry</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="set-results"><label for="set-results" style="margin:0; font-weight:600">Results visible to candidates</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="set-review"><label for="set-review" style="margin:0; font-weight:600">Allow candidates to review questions after submission</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="set-expl"><label for="set-expl" style="margin:0; font-weight:600">Show correct answers &amp; explanations in candidate review</label></div>
+        <button class="btn btn-gold" id="btn-save-settings">Save Settings</button>
+      </div>
+      <div class="card">
+        <h2>Change Administrator Code</h2>
+        <p class="sub" style="margin-bottom:14px">The code is stored as a salted hash and validated only on the server; it is never exposed in the browser. Changing it logs out all administrator sessions.</p>
+        <div class="field"><label for="cur-code">Current Code</label><input type="password" id="cur-code" autocomplete="off"></div>
+        <div class="field"><label for="new-code">New Code (min. 6 characters)</label><input type="password" id="new-code" autocomplete="off"></div>
+        <div class="field"><label for="new-code2">Confirm New Code</label><input type="password" id="new-code2" autocomplete="off"></div>
+        <button class="btn btn-navy" id="btn-change-code">Update Code</button>
+      </div>
+      <div class="card">
+        <h2>Database Backup &amp; Restore</h2>
+        <p class="sub" style="margin-bottom:14px">Download a complete backup of the examination database (candidates, sessions, responses, results, question bank and settings). After any server reset or redeploy, restore this file to recover all records.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+          <button class="btn btn-navy btn-sm" id="btn-backup">Download Database Backup</button>
+          <input type="file" id="restore-file" accept=".db" style="max-width:230px; font-size:.8rem">
+          <button class="btn btn-outline btn-sm" id="btn-restore">Restore From Backup</button>
+        </div>
+      </div>
+      <div class="danger-zone">
+        <b style="color:var(--red)">Danger zone</b>
+        <p class="sub" style="margin:6px 0 0">Deleting a candidate permanently removes their registration, session, answers and result. Use the Candidates tab for individual deletions (each requires confirmation).</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="no-print">
+  <b>GREAT GENIUS GROUP</b> &mdash; CBT Examination Portal &bull; Excellence Through Knowledge<br>
+  &copy; <span id="foot-year"></span> GREAT GENIUS GROUP. All rights reserved.
+</footer>
+
+<div class="modal" id="modal-root" role="dialog" aria-modal="true">
+  <div class="modal-box" id="modal-box">
+    <h3 id="modal-title"></h3>
+    <div id="modal-body"></div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div id="print-root"></div>
+
+<script>
+'use strict';
+/* ================= GREAT GENIUS GROUP CBT Portal - client application =================
+ * All marking, timing and authentication happen on the server; this file only
+ * drives the interface. */
+const $ = (id) => document.getElementById(id);
+const SUBJECT_LABELS = { english: 'Use of English', physics: 'Physics', biology: 'Biology', chemistry: 'Chemistry' };
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+const S = {
+  info: null,           // exam-info payload
+  candidate: null,      // {id, name, gmail, examId}
+  exam: null,           // examState {questions, savedAnswers, startedAt, expiresAt, durationMin}
+  answers: {},          // qid -> letter
+  current: 0,
+  timerId: null,
+  serverOffset: 0,      // serverTime - clientTime at payload receive
+  submitLock: false,
+  result: null,
+  adminToken: sessionStorage.getItem('ggg_admin_token') || null,
+};
+
+/* ---------------- helpers ---------------- */
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function fmtHMS(totalSec) {
+  totalSec = Math.max(0, Math.floor(totalSec));
+  const h = Math.floor(totalSec / 3600), m = Math.floor((totalSec % 3600) / 60), s = totalSec % 60;
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+function fmtDateTime(ms) {
+  if (!ms) return '—';
+  return new Date(ms).toLocaleString(undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+function fmtDur(sec) {
+  sec = Math.max(0, Math.round(sec));
+  if (sec < 90) return sec + 's';
+  const m = Math.floor(sec / 60);
+  return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`;
+}
+let toastTimer = null;
+function toast(msg, isError) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isError ? ' error' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = 'toast' + (isError ? ' error' : ''); }, 4200);
+}
+function showError(id, msg) { const el = $(id); el.textContent = msg; el.classList.add('show'); }
+function clearError(id) { const el = $(id); el.textContent = ''; el.classList.remove('show'); }
+async function api(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (S.adminToken && !opts.noAuth) headers['Authorization'] = 'Bearer ' + S.adminToken;
+  const res = await fetch(path, { method: opts.method || 'GET', headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  let data = null;
+  try { data = await res.json(); } catch (_) { /* non-JSON */ }
+  if (!res.ok) {
+    const err = new Error((data && data.error) || ('Request failed (' + res.status + ')'));
+    err.status = res.status; err.data = data;
+    throw err;
+  }
+  return data;
+}
+function showPage(id) {
+  document.querySelectorAll('.page').forEach((p) => p.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+function openModal({ title, body, actions, wide }) {
+  $('modal-title').textContent = title;
+  $('modal-body').innerHTML = body;
+  const box = $('modal-actions');
+  box.innerHTML = '';
+  (actions || [{ label: 'Close' }]).forEach((a) => {
+    const b = document.createElement('button');
+    b.className = 'btn ' + (a.class || 'btn-ghost') + ' btn-sm';
+    b.textContent = a.label;
+    b.addEventListener('click', () => { if (a.onClick) { const keep = a.keepOpen; const out = a.onClick(); if (!keep && out !== false) closeModal(); } else closeModal(); });
+    box.appendChild(b);
+  });
+  $('modal-box').className = 'modal-box' + (wide ? ' wide' : '');
+  $('modal-root').classList.add('show');
+}
+function closeModal() { $('modal-root').classList.remove('show'); }
+$('modal-root').addEventListener('click', (e) => { if (e.target === $('modal-root')) closeModal(); });
+
+/* ---------------- result sheet builder ---------------- */
+function remark(total) {
+  if (total >= 300) return 'Outstanding Performance';
+  if (total >= 240) return 'Very Good Performance';
+  if (total >= 200) return 'Good Performance';
+  if (total >= 160) return 'Fair Performance';
+  return 'Below Expectation — More Preparation Advised';
+}
+function buildResultSheet(r, opts) {
+  opts = opts || {};
+  const info = S.info || {};
+  const title = esc(opts.examTitle || info.title || 'GREAT GENIUS GROUP CBT EXAMINATION');
+  const subjects = [
+    ['Use of English', r.english], ['Physics', r.physics], ['Biology', r.biology], ['Chemistry', r.chemistry],
+  ];
+  const rows = subjects.map(([n, v]) =>
+    `<tr><td>${n}</td><td class="num">100</td><td class="num">${v}</td><td class="num">${v}%</td></tr>`).join('');
+  const examDate = esc(opts.examDate || info.examDate || '');
+  return `
+  <div class="result-sheet">
+    <div class="rs-head">
+      <h2>${esc(opts.schoolName || info.schoolName || 'GREAT GENIUS GROUP')}</h2>
+      <p>${esc(opts.tagline || info.tagline || 'Excellence Through Knowledge')}</p>
+      <div style="color:#fff; margin-top:10px; font-size:1.02rem; font-family:Georgia,serif">${title} — STATEMENT OF RESULT</div>
+    </div>
+    <div class="rs-body">
+      <div class="rs-info">
+        <div><div class="lbl">Candidate Name</div><b>${esc(r.name)}</b></div>
+        <div><div class="lbl">Gmail Address</div><b>${esc(r.gmail)}</b></div>
+        <div><div class="lbl">Candidate Examination ID</div><b>${esc(r.examId)}</b></div>
+        <div><div class="lbl">Examination Date</div><b>${examDate || fmtDateTime(r.submittedAt)}</b></div>
+        <div><div class="lbl">Submitted On</div><b>${fmtDateTime(r.submittedAt)}</b></div>
+        <div><div class="lbl">Duration Allowed / Used</div><b>${fmtDur((r.durationMin || 150) * 60)} / ${fmtDur(r.timeUsedSec)}</b></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Subject</th><th class="num">Full Marks</th><th class="num">Score</th><th class="num">Percentage</th></tr></thead>
+          <tbody>${rows}</tbody>
+          <tfoot><tr class="total-row"><td>TOTAL</td><td class="num">400</td><td class="num">${r.total}</td><td class="num">${r.percentage}%</td></tr></tfoot>
+        </table>
+      </div>
+      <div class="total-banner">
+        <div><div class="lbl" style="color:#C7D3E6; font-size:.72rem; text-transform:uppercase; letter-spacing:1.5px">Total Score</div>
+          <span class="big">${r.total} / 400</span></div>
+        <div class="pct">Percentage: <b style="color:var(--gold2)">${r.percentage}%</b></div>
+        <div class="pct">Performance: <b style="color:var(--gold2)">${remark(r.total)}</b></div>
+      </div>
+      <div class="rs-info">
+        <div><div class="lbl">Correct Answers</div><b>${r.correct}</b></div>
+        <div><div class="lbl">Incorrect Answers</div><b>${r.wrong}</b></div>
+        <div><div class="lbl">Unanswered Questions</div><b>${r.unanswered}</b></div>
+        <div><div class="lbl">Total Questions</div><b>180</b></div>
+      </div>
+      <p class="sub center" style="margin-top:8px">Each subject is normalised to 100 marks (total 400). Generated by the GREAT GENIUS GROUP CBT Examination Portal.</p>
+    </div>
+  </div>`;
+}
+function printSheet(html) {
+  $('print-root').innerHTML = html;
+  document.body.classList.add('print-result');
+  const cleanup = () => { document.body.classList.remove('print-result'); window.removeEventListener('afterprint', cleanup); };
+  window.addEventListener('afterprint', cleanup);
+  window.print();
+}
+
+/* ---------------- exam info & routing ---------------- */
+async function loadExamInfo() {
+  S.info = await api('/api/exam-info');
+  $('home-title').textContent = S.info.title || 'GREAT GENIUS GROUP CBT EXAMINATION PORTAL';
+  $('foot-year').textContent = new Date().getFullYear();
+  $('chip-exam-status').innerHTML = S.info.examOpen
+    ? '<b>&#9679;</b> Examination Open'
+    : '<b style="color:#FF6B5E">&#9679;</b> Examination Closed';
+  const subj = S.info.subjects || { english: 60, physics: 40, biology: 40, chemistry: 40 };
+  $('home-subjects').innerHTML = Object.entries(subj)
+    .map(([k, n]) => `<tr><td>${SUBJECT_LABELS[k]}</td><td class="num">${n}</td><td class="num">100</td></tr>`).join('');
+  $('inst-list').innerHTML = (S.info.instructions || []).map((t) => `<li>${esc(t)}</li>`).join('');
+  $('inst-duration').textContent = `${Math.floor(S.info.durationMin / 60)}h ${S.info.durationMin % 60}m`;
+}
+function goRegister() { clearError('reg-error'); $('reg-form').reset(); showPage('page-register'); }
+
+$('btn-go-register').addEventListener('click', goRegister);
+$('reg-back').addEventListener('click', (e) => { e.preventDefault(); showPage('page-home'); });
+$('hdr-admin-link').addEventListener('click', (e) => { e.preventDefault(); showPage('page-admin-login'); });
+$('admin-back').addEventListener('click', (e) => { e.preventDefault(); showPage('page-home'); });
+
+/* ---------------- registration ---------------- */
+$('reg-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  clearError('reg-error');
+  const name = $('reg-name').value.trim();
+  const gmail = $('reg-gmail').value.trim();
+  if (!name || !gmail) return showError('reg-error', 'Both fields are compulsory.');
+  if (!/^[A-Za-z][A-Za-z .'\-]{2,79}$/.test(name)) return showError('reg-error', 'Enter a valid full name (letters, spaces, hyphens and apostrophes only).');
+  if (!/^[a-z0-9][a-z0-9._%+-]{2,}@gmail\.com$/i.test(gmail)) return showError('reg-error', 'Enter a VALID Gmail address. It must end with @gmail.com');
+  const btn = $('btn-register'); btn.disabled = true; btn.textContent = 'Registering...';
+  try {
+    const data = await api('/api/register', { method: 'POST', body: { name, gmail } });
+    if (data.status === 'resume') {
+      S.candidate = { id: data.candidateId, name: data.name, gmail, examId: data.examId };
+      saveLocalCandidate();
+      toast('You have an examination already in progress. Resuming...');
+      return enterRunningExam();
+    }
+    S.candidate = { id: data.candidateId, name: data.name, gmail: gmail.toLowerCase(), examId: data.examId };
+    saveLocalCandidate();
+    showInstructions();
+  } catch (err) {
+    showError('reg-error', err.message);
+  } finally {
+    btn.disabled = false; btn.textContent = 'Proceed to Instructions';
+  }
+});
+function saveLocalCandidate() {
+  try { localStorage.setItem('ggg_candidate', JSON.stringify(S.candidate)); } catch (_) {}
+}
+function loadLocalCandidate() {
+  try { return JSON.parse(localStorage.getItem('ggg_candidate') || 'null'); } catch (_) { return null; }
+}
+function showInstructions() {
+  $('inst-name').textContent = S.candidate.name;
+  $('inst-examid').textContent = S.candidate.examId;
+  $('inst-duration').textContent = `${Math.floor(S.info.durationMin / 60)}h ${S.info.durationMin % 60}m`;
+  showPage('page-instructions');
+}
+$('btn-start-exam').addEventListener('click', async () => {
+  const btn = $('btn-start-exam'); btn.disabled = true; btn.textContent = 'Preparing examination...';
+  try {
+    const data = await api('/api/start', { method: 'POST', body: { candidateId: S.candidate.id } });
+    enterExam(data.examState);
+    if (data.alreadyStarted) toast('Examination resumed — timer continues from the server.');
+  } catch (err) {
+    toast(err.message, true);
+    if (err.status === 409) { /* duplicate submission */ }
+    showPage('page-home');
+  } finally {
+    btn.disabled = false; btn.textContent = 'START EXAMINATION';
+  }
+});
+
+/* ---------------- exam engine ---------------- */
+function enterExam(state) {
+  S.exam = state;
+  S.answers = { ...(state.savedAnswers || {}) };
+  S.current = 0;
+  S.submitLock = false;
+  S.serverOffset = state.serverTime ? (state.serverTime - Date.now()) : 0;
+  buildNav();
+  renderQuestion();
+  showPage('page-exam');
+  startTimer();
+}
+function buildNav() {
+  const groups = $('ex-nav-groups');
+  groups.innerHTML = '';
+  let lastSubject = null;
+  S.exam.questions.forEach((q, i) => {
+    if (q.subject !== lastSubject) {
+      lastSubject = q.subject;
+      const label = document.createElement('div');
+      label.className = 'nav-subj';
+      label.textContent = SUBJECT_LABELS[q.subject];
+      groups.appendChild(label);
+      const grid = document.createElement('div');
+      grid.className = 'nav-grid';
+      grid.id = 'nav-grid-' + q.subject;
+      groups.appendChild(grid);
+    }
+    const b = document.createElement('button');
+    b.className = 'navbtn';
+    b.textContent = i + 1;
+    b.title = 'Question ' + (i + 1);
+    b.addEventListener('click', () => { S.current = i; renderQuestion(); });
+    $('nav-grid-' + q.subject).appendChild(b);
+  });
+  updateNav();
+}
+function updateNav() {
+  const buttons = document.querySelectorAll('.navbtn');
+  buttons.forEach((b, i) => {
+    const q = S.exam.questions[i];
+    b.classList.toggle('answered', !!S.answers[q.id]);
+    b.classList.toggle('current', i === S.current);
+  });
+  const answered = Object.keys(S.answers).length;
+  $('ex-progressbar').style.width = (answered / S.exam.questions.length * 100) + '%';
+  $('ex-progress-label').textContent = `${answered} / ${S.exam.questions.length} answered`;
+}
+function renderQuestion() {
+  const q = S.exam.questions[S.current];
+  $('ex-subject').textContent = SUBJECT_LABELS[q.subject] || q.subject;
+  $('ex-qnum').textContent = 'Q' + (S.current + 1);
+  $('ex-qtotal').textContent = `Question ${S.current + 1} of ${S.exam.questions.length}`;
+  $('ex-topic').textContent = q.topic || '';
+  $('ex-qtext').innerHTML = q.q;
+  if (q.passage) {
+    $('ex-passage').style.display = 'block';
+    $('ex-passage-text').innerHTML = q.passage;
+  } else {
+    $('ex-passage').style.display = 'none';
+    $('ex-passage-text').innerHTML = '';
+  }
+  const box = $('ex-options');
+  box.innerHTML = '';
+  q.options.forEach((opt, idx) => {
+    const b = document.createElement('button');
+    b.className = 'opt' + (S.answers[q.id] === LETTERS[idx] ? ' selected' : '');
+    b.innerHTML = `<span class="letter">${LETTERS[idx]}</span><span>${opt}</span>`;
+    b.addEventListener('click', () => selectOption(q, LETTERS[idx]));
+    box.appendChild(b);
+  });
+  $('btn-prev').disabled = S.current === 0;
+  $('btn-next').disabled = S.current === S.exam.questions.length - 1;
+  updateNav();
+}
+function selectOption(q, letter) {
+  S.answers[q.id] = letter;
+  renderQuestion();
+  api('/api/save-answer', { method: 'POST', body: { candidateId: S.candidate.id, qid: q.id, answer: letter } })
+    .then(() => { $('ex-save-note').innerHTML = '&#10003; Answers saved automatically'; })
+    .catch((err) => {
+      $('ex-save-note').innerHTML = '<span style="color:var(--red)">&#9888; Not saved — will retry</span>';
+      if (err.status === 409) { toast(err.message, true); autoSubmit(); }
+    });
+}
+$('btn-prev').addEventListener('click', () => { if (S.current > 0) { S.current--; renderQuestion(); } });
+$('btn-next').addEventListener('click', () => { if (S.current < S.exam.questions.length - 1) { S.current++; renderQuestion(); } });
+
+/* keyboard support: A-D to answer, arrows to navigate */
+document.addEventListener('keydown', (e) => {
+  if (!$('page-exam').classList.contains('active')) return;
+  if ($('modal-root').classList.contains('show')) return;
+  const k = e.key.toUpperCase();
+  if (['A', 'B', 'C', 'D'].includes(k) && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+    const q = S.exam.questions[S.current];
+    if (q) selectOption(q, k);
+  } else if (e.key === 'ArrowRight') { $('btn-next').click(); }
+  else if (e.key === 'ArrowLeft') { $('btn-prev').click(); }
+});
+
+/* server-validated countdown */
+function startTimer() {
+  stopTimer();
+  tickTimer();
+  S.timerId = setInterval(tickTimer, 500);
+}
+function stopTimer() { if (S.timerId) { clearInterval(S.timerId); S.timerId = null; } }
+function remainingSec() {
+  if (!S.exam || !S.exam.expiresAt) return 0;
+  return Math.max(0, Math.round((S.exam.expiresAt - (Date.now() + S.serverOffset)) / 1000));
+}
+function tickTimer() {
+  const rem = remainingSec();
+  const t = $('ex-timer');
+  t.textContent = fmtHMS(rem);
+  t.className = 'timer' + (rem <= 300 ? ' crit' : (rem <= 600 ? ' warn' : ''));
+  if (rem <= 0) {
+    stopTimer();
+    toast('Time expired — your examination is being submitted automatically.', true);
+    autoSubmit();
+  }
+}
+window.addEventListener('beforeunload', (e) => {
+  if ($('page-exam').classList.contains('active') && !S.submitLock) { e.preventDefault(); e.returnValue = ''; }
+});
+
+/* submit flow */
+function confirmSubmit() {
+  const total = S.exam.questions.length;
+  const answered = Object.keys(S.answers).length;
+  openModal({
+    title: 'Submit Examination?',
+    body: `<p>You have answered <b>${answered}</b> of <b>${total}</b> questions.</p>
+           ${answered < total ? `<p style="color:var(--red); margin-top:8px"><b>${total - answered} question(s) are unanswered.</b> Unanswered questions score zero. You can go back and answer them before submitting.</p>` : '<p style="margin-top:8px">All questions have been answered.</p>'}
+           <p class="sub" style="margin-top:8px">Once submitted, you cannot change your answers. Your result will be marked instantly.</p>`,
+    actions: [
+      { label: 'Cancel', class: 'btn-ghost' },
+      { label: 'Submit Now', class: 'btn-danger', onClick: () => submitExam() },
+    ],
+  });
+}
+$('btn-submit-exam').addEventListener('click', confirmSubmit);
+$('btn-submit-exam-2').addEventListener('click', confirmSubmit);
+async function submitExam() {
+  if (S.submitLock) return;
+  S.submitLock = true;
+  stopTimer();
+  try {
+    const data = await api('/api/submit', { method: 'POST', body: { candidateId: S.candidate.id } });
+    if (data.resultsVisible === false) {
+      showPendingResult(data);
+    } else {
+      S.result = data.result;
+      showResultPage();
+    }
+  } catch (err) {
+    S.submitLock = false;
+    toast(err.message, true);
+    if (err.status === 409) { // already submitted (e.g. double click / auto-submit race)
+      try { await openResultFromServer(); } catch (_) { showPage('page-home'); }
+    }
+  }
+}
+async function autoSubmit() {
+  if (S.submitLock) return;
+  S.submitLock = true;
+  stopTimer();
+  try {
+    const data = await api('/api/submit', { method: 'POST', body: { candidateId: S.candidate.id } });
+    if (data.resultsVisible === false) showPendingResult(data);
+    else { S.result = data.result; showResultPage(); }
+  } catch (err) {
+    toast('Auto-submit failed: ' + err.message, true);
+    showPage('page-home');
+  }
+}
+function showPendingResult(data) {
+  $('result-container').innerHTML = `
+    <div class="card" style="max-width:640px; margin:30px auto; text-align:center">
+      <h2>Examination Submitted</h2>
+      <p style="margin:10px 0">Thank you, <b>${esc(data.name)}</b>.</p>
+      <p>Your examination has been submitted successfully.</p>
+      <div class="ok-box" style="margin-top:14px">Your Candidate Examination ID: <b>${esc(data.examId)}</b></div>
+      <p class="sub">${esc(data.message || 'Results are not yet published by the administrator. Please check back later.')}</p>
+      <button class="btn btn-gold" style="margin-top:16px" onclick="location.reload()">Back to Home</button>
+    </div>`;
+  showPage('page-result');
+}
+async function openResultFromServer() {
+  const data = await api(`/api/result/${S.candidate.id}`);
+  S.result = data.result;
+  showResultPage();
+}
+
+/* ---------------- result & review ---------------- */
+function showResultPage() {
+  if (!S.result) return;
+  $('result-container').innerHTML = `
+    ${buildResultSheet(S.result)}
+    <div class="rs-actions no-print">
+      <button class="btn btn-gold" id="btn-print-result">Print / Download PDF</button>
+      ${S.info && S.info.allowReview ? '<button class="btn btn-navy" id="btn-review">Review Answers</button>' : ''}
+      <button class="btn btn-ghost" id="btn-home-after">Back to Home</button>
+    </div>
+    <p class="result-actions-note no-print">Tip: choose &ldquo;Save as PDF&rdquo; in the print dialog to download your result as a PDF file.</p>`;
+  showPage('page-result');
+  $('btn-print-result').addEventListener('click', () => printSheet(buildResultSheet(S.result)));
+  const rb = $('btn-review');
+  if (rb) rb.addEventListener('click', openReview);
+  $('btn-home-after').addEventListener('click', () => showPage('page-home'));
+}
+async function openReview() {
+  try {
+    const data = await api(`/api/review/${S.candidate.id}`);
+    const groups = { english: [], physics: [], biology: [], chemistry: [] };
+    for (const it of data.items) groups[it.subject].push(it);
+    let html = '';
+    for (const [subj, items] of Object.entries(groups)) {
+      if (!items.length) continue;
+      html += `<div class="card"><h2>${SUBJECT_LABELS[subj]}</h2>`;
+      let lastPassage = null;
+      items.forEach((it, i) => {
+        if (it.passage && it.passage !== lastPassage) {
+          lastPassage = it.passage;
+          html += `<div class="passage"><h4>Reading Passage</h4><div>${it.passage}</div></div>`;
+        }
+        const opts = it.options.map((o, idx) => {
+          const L = LETTERS[idx];
+          const isCorrect = idx === it.correct;
+          const isChosen = it.chosen === L;
+          let cls = 'opt-line' + (isCorrect ? ' correct' : '') + (isChosen && !isCorrect ? ' wrong' : '');
+          let tag = '';
+          if (isChosen && isCorrect) tag = '<span class="tag ok">Your answer — Correct</span>';
+          else if (isChosen && !isCorrect) tag = '<span class="tag no">Your answer</span>';
+          else if (isCorrect) tag = '<span class="tag ok">Correct answer</span>';
+          return `<div class="${cls}"><span class="letter">${L}</span><span style="flex:1">${o}</span>${tag}</div>`;
+        }).join('');
+        const stateTag = it.chosen == null ? '<span class="tag skip">Not answered</span>'
+          : (it.chosen === LETTERS[it.correct] ? '<span class="tag ok">Correct</span>' : '<span class="tag no">Incorrect</span>');
+        html += `<div class="rev-item">
+          <div class="rv-meta"><span class="q-num">Q${i + 1}</span><span>${esc(it.topic)}</span>${stateTag}</div>
+          <div class="rv-q">${it.q}</div>
+          ${opts}
+          ${it.explanation ? `<div class="rv-expl"><b>Explanation:</b> ${it.explanation}</div>` : ''}
+        </div>`;
+      });
+      html += '</div>';
+    }
+    $('review-content').innerHTML = html;
+    showPage('page-review');
+  } catch (err) {
+    toast(err.message, true);
+  }
+}
+$('btn-back-result').addEventListener('click', () => showPage('page-result'));
+
+/* "View my result" from home */
+$('btn-view-result').addEventListener('click', async () => {
+  const local = loadLocalCandidate();
+  if (!local) return toast('No examination record found on this device. Register first.', true);
+  S.candidate = local;
+  try {
+    await openResultFromServer();
+  } catch (err) {
+    toast(err.message, true);
+  }
+});
+
+/* ---------------- startup: resume detection ---------------- */
+window.addEventListener('DOMContentLoaded', async () => {
+  try { await loadExamInfo(); } catch (err) {
+    document.querySelector('main').innerHTML = `<div class="card"><h2>Connection error</h2><p>${esc(err.message)} — please refresh the page.</p></div>`;
+    return;
+  }
+  const local = loadLocalCandidate();
+  if (local && local.id) {
+    S.candidate = local;
+    try {
+      const st = await api(`/api/status/${local.id}`);
+      if (st.exists) {
+        if (st.status === 'in_progress' && st.examOpen !== false) {
+          toast('Welcome back! Your examination session was restored.');
+          return enterRunningExam();
+        }
+        if (st.status === 'submitted' && st.resultsVisible) {
+          try { await openResultFromServer(); return; } catch (_) {}
+        }
+      }
+    } catch (_) { /* server restarted or candidate cleared */ }
+  }
+  showPage('page-home');
+});
+async function enterRunningExam() {
+  try {
+    const data = await api(`/api/exam-state/${S.candidate.id}`);
+    if (data.autoSubmitted) {
+      S.result = data.result;
+      return showResultPage();
+    }
+    enterExam(data.examState);
+  } catch (err) {
+    toast(err.message, true);
+    showPage('page-home');
+  }
+}
+
+/* ================= ADMINISTRATOR DASHBOARD ================= */
+function adminAuthed() { return !!S.adminToken; }
+function adminLogout() {
+  S.adminToken = null;
+  sessionStorage.removeItem('ggg_admin_token');
+  showPage('page-admin-login');
+}
+$('btn-admin-logout').addEventListener('click', adminLogout);
+
+$('admin-login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  clearError('admin-login-error');
+  const code = $('admin-code').value;
+  const btn = e.target.querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = 'Verifying...';
+  try {
+    const data = await api('/api/admin/login', { method: 'POST', noAuth: true, body: { code } });
+    S.adminToken = data.token;
+    sessionStorage.setItem('ggg_admin_token', data.token);
+    $('admin-code').value = '';
+    showPage('page-admin');
+    refreshAdmin();
+  } catch (err) {
+    showError('admin-login-error', err.message);
+  } finally {
+    btn.disabled = false; btn.textContent = 'Login to Dashboard';
+  }
+});
+
+document.querySelectorAll('.tab-btn').forEach((b) => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach((x) => x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+    $('tab-' + b.dataset.tab).classList.add('active');
+    if (b.dataset.tab === 'overview') loadOverview();
+    if (b.dataset.tab === 'candidates') loadCandidates();
+    if (b.dataset.tab === 'bank') loadBank();
+    if (b.dataset.tab === 'settings') loadSettingsForm();
+  });
+});
+
+function refreshAdmin() {
+  loadOverview();
+  loadCandidates();
+  loadBank();
+  loadSettingsForm();
+}
+
+async function adminGet(path) {
+  try { return await api(path); }
+  catch (err) {
+    if (err.status === 401) { adminLogout(); throw new Error('Session expired — please login again.'); }
+    throw err;
+  }
+}
+async function adminSend(path, method, body) {
+  try { return await api(path, { method, body }); }
+  catch (err) {
+    if (err.status === 401) { adminLogout(); throw new Error('Session expired — please login again.'); }
+    throw err;
+  }
+}
+
+/* ---------- overview ---------- */
+async function loadOverview() {
+  try {
+    const d = await adminGet('/api/admin/overview');
+    const s = d.settings || {};
+    $('admin-status-line').textContent = `Examination is ${s.exam_open === '1' ? 'OPEN (published)' : 'CLOSED'} • Duration ${s.duration_min} min • ${s.results_visible === '1' ? 'Results visible' : 'Results hidden'}`;
+    const cards = [
+      ['Registered', d.registered], ['Completed', d.completed], ['Did Not Complete', d.notCompleted],
+      ['Average Total (/400)', d.avgTotal == null ? '—' : d.avgTotal],
+    ];
+    $('ov-cards').innerHTML = cards.map(([l, v]) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+    $('ov-subjects').innerHTML = Object.entries(d.avgSubject || {})
+      .map(([k, v]) => `<tr><td>${SUBJECT_LABELS[k]}</td><td class="num">${v == null ? '—' : v}</td></tr>`).join('');
+    $('ov-avg-total').textContent = d.avgTotal == null ? '—' : d.avgTotal;
+    $('ov-highlow').innerHTML = d.highest
+      ? `Highest score: <b>${d.highest.total}/400</b> (${esc(d.highest.name)}, ${esc(d.highest.examId)}) &nbsp;•&nbsp; Lowest score: <b>${d.lowest.total}/400</b> (${esc(d.lowest.name)}, ${esc(d.lowest.examId)})`
+      : 'No completed examinations yet.';
+    $('ov-bank').innerHTML = (d.bank || []).map((b) => `<tr>
+      <td>${SUBJECT_LABELS[b.subject]}</td><td class="num">${b.active}</td><td class="num">${b.required}</td>
+      <td>${b.active >= b.required ? '<span class="badge green">Complete</span>' : '<span class="badge red">Insufficient</span>'}</td>
+    </tr>`).join('');
+  } catch (err) { toast(err.message, true); }
+}
+
+/* ---------- candidates ---------- */
+let candRows = [];
+async function loadCandidates() { await renderCandidates(); }
+$('btn-apply-filter').addEventListener('click', renderCandidates);
+$('cand-search').addEventListener('keydown', (e) => { if (e.key === 'Enter') renderCandidates(); });
+async function renderCandidates() {
+  const q = new URLSearchParams();
+  if ($('cand-search').value.trim()) q.set('search', $('cand-search').value.trim());
+  if ($('cand-status').value !== 'all') q.set('status', $('cand-status').value);
+  if ($('cand-min').value !== '') q.set('min', $('cand-min').value);
+  if ($('cand-max').value !== '') q.set('max', $('cand-max').value);
+  try {
+    const d = await adminGet('/api/admin/candidates?' + q.toString());
+    candRows = d.candidates;
+    $('cand-count').textContent = candRows.length + ' candidate(s)';
+    if (!candRows.length) {
+      $('cand-tbody').innerHTML = '<tr><td colspan="12" class="center sub">No candidates match the current filters.</td></tr>';
+      return;
+    }
+    $('cand-tbody').innerHTML = candRows.map((c) => {
+      const badge = c.status === 'submitted' ? '<span class="badge green">Completed</span>'
+        : c.status === 'in_progress' ? '<span class="badge amber">In progress</span>' : '<span class="badge gray">Not started</span>';
+      const r = c.result;
+      return `<tr>
+        <td><b>${esc(c.examId)}</b></td>
+        <td>${esc(c.name)}</td>
+        <td>${esc(c.gmail)}</td>
+        <td>${badge}</td>
+        <td class="num">${r ? r.english : '—'}</td><td class="num">${r ? r.physics : '—'}</td>
+        <td class="num">${r ? r.biology : '—'}</td><td class="num">${r ? r.chemistry : '—'}</td>
+        <td class="num"><b>${r ? r.total : '—'}</b></td>
+        <td class="num">${r ? r.percentage + '%' : '—'}</td>
+        <td>${r ? fmtDateTime(r.submittedAt) : '—'}</td>
+        <td><div class="actions-cell">
+          <button class="btn btn-navy btn-sm" data-act="view" data-id="${c.id}">Result</button>
+          <button class="btn btn-danger btn-sm" data-act="del" data-id="${c.id}">Delete</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+    $('cand-tbody').querySelectorAll('button[data-act]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const row = candRows.find((x) => x.id === b.dataset.id);
+        if (!row) return;
+        if (b.dataset.act === 'view') viewCandidateResult(row);
+        else confirmDeleteCandidate(row);
+      });
+    });
+  } catch (err) { toast(err.message, true); }
+}
+function viewCandidateResult(c) {
+  if (!c.result) {
+    return openModal({
+      title: 'Examination Not Completed',
+      body: `<p><b>${esc(c.name)}</b> (${esc(c.examId)}) has not completed the examination.</p>
+             <p class="sub" style="margin-top:8px">Status: ${c.status === 'in_progress' ? 'Examination started but not submitted — the session is still open until the timer expires.' : 'Registered but the examination was never started.'}</p>`,
+    });
+  }
+  const sheet = buildResultSheet({
+    name: c.name, gmail: c.gmail, examId: c.examId,
+    english: c.result.english, physics: c.result.physics, biology: c.result.biology, chemistry: c.result.chemistry,
+    total: c.result.total, percentage: c.result.percentage, correct: c.result.correct, wrong: c.result.wrong,
+    unanswered: c.result.unanswered, timeUsedSec: c.result.timeUsedSec, submittedAt: c.result.submittedAt,
+    durationMin: 150,
+  }, {});
+  openModal({
+    title: 'Result — ' + c.name,
+    body: sheet,
+    wide: true,
+    keepOpen: true,
+    actions: [
+      { label: 'Close', class: 'btn-ghost' },
+      { label: 'Print / PDF', class: 'btn-gold', keepOpen: true, onClick: () => printSheet(sheet) },
+    ],
+  });
+}
+function confirmDeleteCandidate(c) {
+  openModal({
+    title: 'Delete Candidate Record?',
+    body: `<p>This will <b>permanently delete</b> the record of <b>${esc(c.name)}</b> (${esc(c.examId)}) including their registration, session, answers and result.</p>
+           <p class="sub" style="margin-top:8px">This action cannot be undone.</p>`,
+    actions: [
+      { label: 'Cancel', class: 'btn-ghost' },
+      { label: 'Delete Permanently', class: 'btn-danger', onClick: async () => {
+        try {
+          await adminSend('/api/admin/candidate/' + c.id, 'DELETE');
+          toast('Candidate record deleted.');
+          renderCandidates(); loadOverview();
+        } catch (err) { toast(err.message, true); }
+      } },
+    ],
+  });
+}
+
+/* ---------- question bank ---------- */
+let bankRows = [];
+async function loadBank() { await renderBank(); }
+$('btn-bank-apply').addEventListener('click', renderBank);
+$('bank-search').addEventListener('keydown', (e) => { if (e.key === 'Enter') renderBank(); });
+async function renderBank() {
+  const q = new URLSearchParams();
+  if ($('bank-subject').value) q.set('subject', $('bank-subject').value);
+  if ($('bank-search').value.trim()) q.set('search', $('bank-search').value.trim());
+  try {
+    const d = await adminGet('/api/admin/questions?' + q.toString());
+    bankRows = d.questions;
+    const c = d.counts || {};
+    $('bank-counts').textContent = `Bank: English ${c.english || 0}/60 • Physics ${c.physics || 0}/40 • Biology ${c.biology || 0}/40 • Chemistry ${c.chemistry || 0}/40 — showing ${bankRows.length}`;
+    if (!bankRows.length) {
+      $('bank-tbody').innerHTML = '<tr><td colspan="7" class="center sub">No questions match.</td></tr>';
+      return;
+    }
+    $('bank-tbody').innerHTML = bankRows.map((x) => `<tr style="${x.active ? '' : 'opacity:.5'}">
+      <td>${esc(x.id)}</td><td>${SUBJECT_LABELS[x.subject] || x.subject}</td>
+      <td>${esc(x.topic)}</td>
+      <td style="max-width:320px"><div style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${x.q}</div></td>
+      <td><b>${LETTERS[x.answer]}</b></td>
+      <td>${x.active ? '<span class="badge green">Active</span>' : '<span class="badge red">Removed</span>'}</td>
+      <td><div class="actions-cell">
+        <button class="btn btn-navy btn-sm" data-act="edit" data-id="${x.id}">Edit</button>
+        ${x.active ? `<button class="btn btn-danger btn-sm" data-act="rm" data-id="${x.id}">Remove</button>` : ''}
+      </div></td>
+    </tr>`).join('');
+    $('bank-tbody').querySelectorAll('button[data-act]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const row = bankRows.find((x) => x.id === b.dataset.id);
+        if (!row) return;
+        if (b.dataset.act === 'edit') openQuestionEditor(row);
+        else confirmRemoveQuestion(row);
+      });
+    });
+  } catch (err) { toast(err.message, true); }
+}
+function openQuestionEditor(row) {
+  const isNew = !row;
+  const q = row || { subject: 'english', topic: '', q: '', options: ['', '', '', ''], answer: 0, explanation: '' };
+  openModal({
+    title: isNew ? 'Add New Question' : 'Edit Question ' + q.id,
+    body: `
+      <div class="field"><label>Subject</label>
+        <select id="qe-subject">
+          ${Object.entries(SUBJECT_LABELS).map(([k, v]) => `<option value="${k}" ${q.subject === k ? 'selected' : ''}>${v}</option>`).join('')}
+        </select></div>
+      <div class="field"><label>Topic / Syllabus Area</label><input type="text" id="qe-topic" maxlength="80" value="${esc(q.topic)}"></div>
+      <div class="field"><label>Question (HTML allowed for formulas)</label><textarea id="qe-q">${esc(q.q)}</textarea></div>
+      ${[0, 1, 2, 3].map((i) => `<div class="field"><label>Option ${LETTERS[i]} ${q.answer === i ? '<span class="badge green">correct</span>' : ''}</label>
+        <input type="text" id="qe-opt${i}" value="${esc(q.options[i])}"></div>`).join('')}
+      <div class="field"><label>Which option is CORRECT?</label>
+        <select id="qe-answer">${LETTERS.map((L, i) => `<option value="${i}" ${q.answer === i ? 'selected' : ''}>Option ${L}</option>`).join('')}</select></div>
+      <div class="field"><label>Explanation (shown in review when enabled)</label><textarea id="qe-expl">${esc(q.explanation)}</textarea></div>`,
+    wide: true,
+    keepOpen: true,
+    actions: [
+      { label: 'Cancel', class: 'btn-ghost' },
+      { label: isNew ? 'Add Question' : 'Save Changes', class: 'btn-gold', keepOpen: true, onClick: async () => {
+        const body = {
+          subject: $('qe-subject').value, topic: $('qe-topic').value, q: $('qe-q').value,
+          opt_a: $('qe-opt0').value, opt_b: $('qe-opt1').value, opt_c: $('qe-opt2').value, opt_d: $('qe-opt3').value,
+          answer: Number($('qe-answer').value), explanation: $('qe-expl').value,
+        };
+        try {
+          if (isNew) { await adminSend('/api/admin/questions', 'POST', body); toast('Question added to the bank.'); }
+          else { await adminSend('/api/admin/questions/' + q.id, 'PUT', body); toast('Question updated.'); }
+          closeModal(); renderBank(); loadOverview();
+        } catch (err) { toast(err.message, true); }
+        return false;
+      } },
+    ],
+  });
+}
+function confirmRemoveQuestion(q) {
+  openModal({
+    title: 'Remove Question?',
+    body: `<p>Remove question <b>${esc(q.id)}</b> from the examination? It will no longer be served to candidates (records are kept for integrity).</p>`,
+    actions: [
+      { label: 'Cancel', class: 'btn-ghost' },
+      { label: 'Remove', class: 'btn-danger', onClick: async () => {
+        try { await adminSend('/api/admin/questions/' + q.id, 'DELETE'); toast('Question removed.'); renderBank(); loadOverview(); }
+        catch (err) { toast(err.message, true); }
+      } },
+    ],
+  });
+}
+$('btn-add-question').addEventListener('click', () => openQuestionEditor(null));
+$('btn-reset-bank').addEventListener('click', () => {
+  openModal({
+    title: 'Reset Question Bank',
+    body: '<p>Restore every original question to its verified content, remove all questions added in the dashboard, and reactivate removed questions?</p>',
+    actions: [
+      { label: 'Cancel', class: 'btn-ghost' },
+      { label: 'Reset Bank', class: 'btn-danger', onClick: async () => {
+        try { await adminSend('/api/admin/reset-bank', 'POST'); toast('Question bank restored to original.'); renderBank(); loadOverview(); }
+        catch (err) { toast(err.message, true); }
+      } },
+    ],
+  });
+});
+
+/* ---------- settings ---------- */
+async function loadSettingsForm() {
+  try {
+    const d = await adminGet('/api/admin/settings');
+    const s = d.settings;
+    $('set-title').value = s.exam_title || '';
+    $('set-date').value = s.exam_date || '';
+    $('set-duration').value = s.duration_min || 150;
+    $('set-instructions').value = s.instructions || '';
+    $('set-open').checked = s.exam_open === '1';
+    $('set-results').checked = s.results_visible === '1';
+    $('set-review').checked = s.allow_review === '1';
+    $('set-expl').checked = s.allow_explanations === '1';
+  } catch (err) { toast(err.message, true); }
+}
+$('btn-save-settings').addEventListener('click', async () => {
+  try {
+    await adminSend('/api/admin/settings', 'POST', {
+      exam_title: $('set-title').value, exam_date: $('set-date').value,
+      duration_min: Number($('set-duration').value), instructions: $('set-instructions').value,
+      exam_open: $('set-open').checked, results_visible: $('set-results').checked,
+      allow_review: $('set-review').checked, allow_explanations: $('set-expl').checked,
+    });
+    toast('Settings saved.');
+    loadOverview();
+    loadExamInfo();
+  } catch (err) { toast(err.message, true); }
+});
+$('btn-change-code').addEventListener('click', async () => {
+  const cur = $('cur-code').value, n1 = $('new-code').value, n2 = $('new-code2').value;
+  if (n1 !== n2) return toast('The two new codes do not match.', true);
+  if (n1.length < 6) return toast('New code must be at least 6 characters.', true);
+  try {
+    await adminSend('/api/admin/change-code', 'POST', { currentCode: cur, newCode: n1 });
+    toast('Administrator code updated. Please login again.');
+    adminLogout();
+  } catch (err) { toast(err.message, true); }
+});
+
+/* ---------- export / backup ---------- */
+async function adminDownload(path, filename) {
+  try {
+    const res = await fetch(path, { headers: { Authorization: 'Bearer ' + S.adminToken } });
+    if (!res.ok) throw new Error('Download failed (' + res.status + ')');
+    const blob = await res.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  } catch (err) { toast(err.message, true); }
+}
+$('btn-export-csv').addEventListener('click', () => adminDownload('/api/admin/export/csv', 'GGG_results.csv'));
+$('btn-export-xls').addEventListener('click', () => adminDownload('/api/admin/export/xls', 'GGG_results.xls'));
+$('btn-backup').addEventListener('click', () => adminDownload('/api/admin/backup', 'GGG_database_backup.db'));
+$('btn-restore').addEventListener('click', async () => {
+  const f = $('restore-file').files[0];
+  if (!f) return toast('Choose a backup (.db) file first.', true);
+  openModal({
+    title: 'Restore Database?',
+    body: `<p>Replace the current database with <b>${esc(f.name)}</b>? All current records will be replaced by the backup contents.</p>`,
+    actions: [
+      { label: 'Cancel', class: 'btn-ghost' },
+      { label: 'Restore Now', class: 'btn-danger', onClick: async () => {
+        try {
+          const res = await fetch('/api/admin/restore', { method: 'POST', headers: { Authorization: 'Bearer ' + S.adminToken, 'Content-Type': 'application/octet-stream' }, body: f });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Restore failed');
+          toast('Database restored successfully.');
+          refreshAdmin();
+        } catch (err) { toast(err.message, true); }
+      } },
+    ],
+  });
+});
+</script>
+</body>
+</html>

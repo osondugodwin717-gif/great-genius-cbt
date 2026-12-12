@@ -1,0 +1,10 @@
+data/
+*.db
+*.db-shm
+*.db-wal
+*.db.bak
+node_modules/
+.env
+.DS_Store
+Thumbs.db
+__pycache__/

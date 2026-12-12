@@ -1,0 +1,7 @@
+{
+  "name": "ggg-cbt-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GREAT GENIUS GROUP CBT Examination Portal - Node.js + SQLite backend with single-page frontend",
+  "engines": { "node": ">=22" }
+}

@@ -1,0 +1,18 @@
+# Render Blueprint — deploys the CBT portal as a free Node web service.
+# After pushing to GitHub: render.com → New → Blueprint → select this repository.
+services:
+  - type: web
+    name: great-genius-cbt
+    runtime: node
+    plan: free
+    buildCommand: echo "Zero npm dependencies — nothing to install"
+    startCommand: node server.cjs
+    healthCheckPath: /api/exam-info
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+    # For durable exam records on a paid plan, attach a persistent disk:
+    # disk:
+    #   name: ggg-data
+    #   mountPath: /data
+    #   sizeGB: 1
